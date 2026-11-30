@@ -138,7 +138,7 @@
          if (lightningRodTarget.isPresent()) {
              return lightningRodTarget.get();
          }
-@@ -2976,6 +_,7 @@
+@@ -2950,6 +_,7 @@
  
      public boolean canSpreadFireAround(final BlockPos pos) {
          int spreadRadius = this.getGameRules().get(GameRules.FIRE_SPREAD_RADIUS_AROUND_PLAYER);
