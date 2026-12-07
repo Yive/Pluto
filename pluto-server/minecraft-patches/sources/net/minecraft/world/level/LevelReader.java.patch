@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/LevelReader.java
 +++ b/net/minecraft/world/level/LevelReader.java
-@@ -98,6 +_,15 @@
+@@ -105,6 +_,15 @@
          return new BlockPos(pos.getX(), this.getHeight(type, pos.getX(), pos.getZ()), pos.getZ());
      }
  
@@ -16,7 +16,7 @@
      default boolean isEmptyBlock(final BlockPos pos) {
          return this.getBlockState(pos).isAir();
      }
-@@ -112,8 +_,13 @@
+@@ -119,8 +_,13 @@
              return false;
          }
  

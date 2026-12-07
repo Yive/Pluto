@@ -15,7 +15,7 @@
                  nextStage = Blocks.SMALL_AMETHYST_BUD;
 @@ -38,6 +_,7 @@
                      .setValue(AmethystClusterBlock.FACING, growDirection)
-                     .setValue(AmethystClusterBlock.WATERLOGGED, relativeState.getFluidState().is(Fluids.WATER));
+                     .setValue(AmethystClusterBlock.WATERLOGGED, relativeState.getFluidState().isSourceOfType(Fluids.WATER));
                  // Paper start - Have Amethyst throw both spread and grow events
 +                growPos = pos.relative(growDirection); // Pluto - Memory allocation optimisations | Moved down
                  if (nextStage == Blocks.SMALL_AMETHYST_BUD) {

@@ -1,0 +1,26 @@
+--- a/net/minecraft/world/entity/monster/Monster.java
++++ b/net/minecraft/world/entity/monster/Monster.java
+@@ -137,13 +_,19 @@
+             return canSpawn;
+         }
+ 
+-        BlockPos checkSkyPos = pos;
++        // Pluto start - Memory allocation optimisations
++        final int x = pos.getX();
++        int y = pos.getY();
++        final int z = pos.getZ();
++
++        final net.minecraft.world.level.chunk.ChunkAccess chunk = level.getChunk(pos);
+ 
+         do {
+-            checkSkyPos = checkSkyPos.above();
+-        } while (level.getBlockState(checkSkyPos).is(Blocks.POWDER_SNOW));
++            y++;
++        } while (chunk.getBlockState(x, y, z).is(Blocks.POWDER_SNOW));
+ 
+-        return canSpawn && (EntitySpawnReason.isSpawner(spawnReason) || level.canSeeSky(checkSkyPos.below()));
++        return canSpawn && (EntitySpawnReason.isSpawner(spawnReason) || level.canSeeSky(new BlockPos(x, y - 1, z)));
++        // Pluto end - Memory allocation optimisations
+     }
+ 
+     public static AttributeSupplier.Builder createMonsterAttributes() {

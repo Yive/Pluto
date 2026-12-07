@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/vehicle/minecart/AbstractMinecartContainer.java
 +++ b/net/minecraft/world/entity/vehicle/minecart/AbstractMinecartContainer.java
-@@ -33,6 +_,34 @@
+@@ -32,6 +_,34 @@
          super(type, level);
      }
  

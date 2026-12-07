@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/ai/behavior/TryLaySpawnOnFluidNearLand.java
 +++ b/net/minecraft/world/entity/ai/behavior/TryLaySpawnOnFluidNearLand.java
-@@ -23,17 +_,25 @@
+@@ -22,14 +_,22 @@
                          if (!body.isInWater() && body.onGround()) {
                              BlockPos belowPos = body.blockPosition().below();
  
@@ -16,12 +16,7 @@
 -                                if (level.getBlockState(relativePos).getCollisionShape(level, relativePos).getFaceShape(Direction.UP).isEmpty()
 +                                BlockState state = chunk.getBlockState(relativePos);
 +                                if (state.getCollisionShape(level, relativePos).getFaceShape(Direction.UP).isEmpty()
-                                     && (
--                                        level.getFluidState(relativePos).is(FluidTags.SUPPORTS_FROGSPAWN)
--                                            || level.getBlockState(relativePos).is(BlockTags.SUPPORTS_FROGSPAWN)
-+                                        state.getFluidState().is(FluidTags.SUPPORTS_FROGSPAWN)
-+                                            || state.is(BlockTags.SUPPORTS_FROGSPAWN)
-                                     )) {
+                                     && FrogspawnBlock.supportsFrogSpawn(level, relativePos)) {
 -                                    BlockPos spawnPos = relativePos.above();
 -                                    if (level.getBlockState(spawnPos).isAir()) {
 +                                    // Pluto end - Decrease chunk/block lookups

@@ -1,0 +1,11 @@
+--- a/net/minecraft/core/BlockPos.java
++++ b/net/minecraft/core/BlockPos.java
+@@ -480,7 +_,7 @@
+     }
+ 
+     private static Iterable<BlockPos> horizontalRays(final BlockPos origin, final int minDistance, final int maxDistance) {
+-        Direction[] directions = Direction.Plane.HORIZONTAL.stream().toArray(Direction[]::new);
++        Direction[] directions = Direction.Plane.HORIZONTAL.faces; // Pluto - Expose Direction$Plane's faces
+         int rayLength = Math.max(maxDistance - minDistance + 1, 0);
+         int stepCount = directions.length * rayLength;
+         return () -> new AbstractIterator<BlockPos>() {

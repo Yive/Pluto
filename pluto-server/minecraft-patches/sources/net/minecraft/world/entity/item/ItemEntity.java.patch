@@ -71,7 +71,7 @@
 @@ -249,8 +_,11 @@
      private void mergeWithNeighbours() {
          if (this.isMergable()) {
-             double radius = this.level().spigotConfig.itemMerge; // Spigot
+             double radius = this.level().paperConfig().entities.behavior.mergeRadius.item; // Spigot
 -            for (ItemEntity entity : this.level()
 -                .getEntitiesOfClass(ItemEntity.class, this.getBoundingBox().inflate(radius, this.level().paperConfig().entities.behavior.onlyMergeItemsHorizontally ? 0 : radius - 0.5D, radius), other -> other != this && other.isMergable())) { // Spigot // Paper - configuration to only merge items horizontally
 +            // Pluto start - Implement limit for item's merge with neighbours action

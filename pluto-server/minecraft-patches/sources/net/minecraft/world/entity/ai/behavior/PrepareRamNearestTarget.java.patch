@@ -1,7 +1,7 @@
 --- a/net/minecraft/world/entity/ai/behavior/PrepareRamNearestTarget.java
 +++ b/net/minecraft/world/entity/ai/behavior/PrepareRamNearestTarget.java
 @@ -145,7 +_,7 @@
-         List<BlockPos> possibleRamPositions = Lists.newArrayList();
+         List<BlockPos> possibleRamPositions = new ArrayList<>();
          BlockPos.MutableBlockPos walkablePosFurthestAwayFromTarget = targetPos.mutable();
  
 -        for (Direction direction : Direction.Plane.HORIZONTAL) {

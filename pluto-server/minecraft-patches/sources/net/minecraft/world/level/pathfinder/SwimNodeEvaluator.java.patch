@@ -2,7 +2,7 @@
 +++ b/net/minecraft/world/level/pathfinder/SwimNodeEvaluator.java
 @@ -51,7 +_,7 @@
          int count = 0;
-         Map<Direction, Node> nodes = Maps.newEnumMap(Direction.class);
+         Map<Direction, Node> nodes = new EnumMap<>(Direction.class);
  
 -        for (Direction direction : Direction.values()) {
 +        for (Direction direction : Direction.VALUES) { // Pluto - Avoid excessive calls to Enum#values

@@ -1,0 +1,34 @@
+--- a/net/minecraft/core/dispenser/InsertIntoContainerDispenseBehavior.java
++++ b/net/minecraft/core/dispenser/InsertIntoContainerDispenseBehavior.java
+@@ -25,15 +_,29 @@
+         if (into == null) {
+             return DispenseBehavior.DispenseResult.failure();
+         } else {
++            // Pluto start - Toggle inventory item move event for droppers
++            if (level.plutoConfig().disableDropperInventoryMoveEvent) {
++                ItemStack remaining = HopperBlockEntity.addItem(source.blockEntity(), into, dispensed.copyWithCount(1), direction.getOpposite());
++                if (remaining.isEmpty()) {
++                    // CraftBukkit end
++                    remaining = dispensed.copy();
++                    remaining.shrink(1);
++                    return DispenseBehavior.DispenseResult.success(remaining);
++                } else {
++                    return DispenseBehavior.DispenseResult.stoppingFailure();
++                }
++            }
++            // Pluto end - Toggle inventory item move event for droppers
++
+             // CraftBukkit start - Fire event when pushing items into other inventories
+             org.bukkit.inventory.ItemStack originalItemStack = org.bukkit.craftbukkit.inventory.CraftItemStack.asBukkitMirror(dispensed.copyWithCount(1));
+ 
+             final org.bukkit.inventory.Inventory destinationInventory = switch (into) {
+                 case final net.minecraft.world.CompoundContainer compoundContainer -> new org.bukkit.craftbukkit.inventory.CraftInventoryDoubleChest(compoundContainer);
+-                default -> into.getOwner().getInventory();
++                default -> into.getOwner(level.plutoConfig().dropperDoSnapshotForTarget).getInventory(); // Pluto - Allow toggling snapshots for certain blocks
+             };
+ 
+-            final org.bukkit.event.inventory.InventoryMoveItemEvent event = new org.bukkit.event.inventory.InventoryMoveItemEvent(source.blockEntity().getOwner().getInventory(), originalItemStack, destinationInventory, true);
++            final org.bukkit.event.inventory.InventoryMoveItemEvent event = new org.bukkit.event.inventory.InventoryMoveItemEvent(source.blockEntity().getOwner(level.plutoConfig().dropperDoSnapshotForSelf).getInventory(), originalItemStack, destinationInventory, true); // Pluto - Allow toggling snapshots for certain blocks
+             if (!event.callEvent()) {
+                 return DispenseResult.stoppingFailure();
+             }

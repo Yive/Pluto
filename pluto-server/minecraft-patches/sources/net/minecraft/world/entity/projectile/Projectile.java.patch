@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/projectile/Projectile.java
 +++ b/net/minecraft/world/entity/projectile/Projectile.java
-@@ -77,6 +_,36 @@
+@@ -78,6 +_,36 @@
          }
      }
  

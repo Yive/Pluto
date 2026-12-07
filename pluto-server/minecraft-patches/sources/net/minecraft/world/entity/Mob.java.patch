@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/Mob.java
 +++ b/net/minecraft/world/entity/Mob.java
-@@ -224,11 +_,18 @@
+@@ -226,11 +_,18 @@
      public void inactiveTick() {
          super.inactiveTick();
          if (!this.aware) return; // Paper - Do not tick AI for inactive unaware mobs
@@ -22,7 +22,7 @@
              this.targetSelector.tick();
          }
      }
-@@ -586,9 +_,8 @@
+@@ -604,9 +_,8 @@
      public boolean isSunBurnTick() {
          if (!this.level().isClientSide() && this.level().environmentAttributes().getValue(EnvironmentAttributes.MONSTERS_BURN, this.position())) {
              float br = this.getLightLevelDependentMagicValue();
@@ -33,7 +33,7 @@
                  return true;
              }
          }
-@@ -778,13 +_,42 @@
+@@ -796,13 +_,42 @@
          return this.isPassenger() || this.isLeashed();
      }
  
@@ -77,7 +77,7 @@
              if (player != null) {
                  // Paper start - Configurable despawn distances
                  final io.papermc.paper.configuration.WorldConfiguration.Entities.Spawning.DespawnRangePair despawnRangePair = this.level().paperConfig().entities.spawning.despawnRanges.get(this.getType().getCategory());
-@@ -833,16 +_,20 @@
+@@ -851,16 +_,20 @@
          int idBasedTickCount = this.tickCount + this.getId();
          if (idBasedTickCount % 2 != 0 && this.tickCount > 1) {
              profiler.push("targetSelector");
@@ -98,7 +98,7 @@
              this.goalSelector.tick();
              profiler.pop();
          }
-@@ -1033,6 +_,13 @@
+@@ -1054,6 +_,13 @@
                  }
                  return null;
              }

@@ -1,7 +1,7 @@
 --- a/net/minecraft/world/level/dimension/end/EnderDragonFight.java
 +++ b/net/minecraft/world/level/dimension/end/EnderDragonFight.java
-@@ -599,7 +_,7 @@
-             List<EndCrystal> crystals = Lists.newArrayList();
+@@ -598,7 +_,7 @@
+             List<EndCrystal> crystals = new ArrayList<>();
              BlockPos center = location.above(1);
  
 -            for (Direction direction : Direction.Plane.HORIZONTAL) {

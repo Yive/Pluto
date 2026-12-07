@@ -18,7 +18,7 @@
          return belowState.is(this) && belowState.getValue(HALF) == DoubleBlockHalf.LOWER;
      }
  
-@@ -122,10 +_,10 @@
+@@ -122,12 +_,12 @@
          // CraftBukkit end
          DoubleBlockHalf part = state.getValue(HALF);
          if (part == DoubleBlockHalf.UPPER) {
@@ -26,7 +26,9 @@
 -            BlockState bottomState = level.getBlockState(bottomPos);
 +            BlockState bottomState = level.pluto$getBlockState(pos.getX(), pos.getY() - 1, pos.getZ()); // Pluto - Memory allocation optimisations
              if (bottomState.is(state.getBlock()) && bottomState.getValue(HALF) == DoubleBlockHalf.LOWER) {
-                 BlockState blockState = bottomState.getFluidState().is(Fluids.WATER) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState();
+                 BlockState blockState = bottomState.getFluidState().isSourceOfType(Fluids.WATER)
+                     ? Blocks.WATER.defaultBlockState()
+                     : Blocks.AIR.defaultBlockState();
 +                BlockPos bottomPos = pos.below(); // Pluto - Memory allocation optimisations
                  level.setBlock(bottomPos, blockState, Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
                  level.levelEvent(player, LevelEvent.PARTICLES_AND_SOUND_DESTROY_BLOCK, bottomPos, Block.getId(bottomState));

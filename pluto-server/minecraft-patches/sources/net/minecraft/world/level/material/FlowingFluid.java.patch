@@ -22,7 +22,7 @@
 @@ -128,7 +_,7 @@
  
          Vec3 flow = new Vec3(flowX, 0.0, flowZ);
-         if (fluidState.getValue(FALLING)) {
+         if (fluidState.isFalling()) {
 -            for (Direction direction : Direction.Plane.HORIZONTAL) {
 +            for (Direction direction : Direction.Plane.HORIZONTAL.faces) { // Pluto - Expose Direction$Plane's faces
                  blockPos.setWithOffset(pos, direction);
@@ -34,10 +34,10 @@
          BlockState state = level.getBlockState(pos);
 -        FluidState fluidState = level.getFluidState(pos);
 +        FluidState fluidState = state.getFluidState(); // Pluto - Decrease chunk/block lookups
-         return !fluidState.getType().isSame(this)
-             && (direction == Direction.UP || !(state.getBlock() instanceof IceBlock) && state.isFaceSturdy(level, pos, direction));
+         return !fluidState.is(this) && (direction == Direction.UP || !(state.getBlock() instanceof IceBlock) && state.isFaceSturdy(level, pos, direction));
      }
-@@ -219,7 +_,7 @@
+ 
+@@ -217,7 +_,7 @@
          int neighbourSources = 0;
          BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
  
@@ -46,7 +46,7 @@
              BlockPos relativePos = mutablePos.setWithOffset(pos, direction);
              BlockState blockState = level.getBlockStateIfLoaded(relativePos); // Paper - Prevent chunk loading from fluid flowing
              if (blockState == null) continue; // Paper - Prevent chunk loading from fluid flowing
-@@ -341,7 +_,7 @@
+@@ -338,7 +_,7 @@
      ) {
          int lowest = 1000;
  
@@ -55,7 +55,7 @@
              if (direction != from) {
                  BlockPos testPos = pos.relative(direction);
                  BlockState testState = context.getBlockStateIfLoaded(testPos); // Paper - Prevent chunk loading from fluid flowing
-@@ -409,9 +_,13 @@
+@@ -405,9 +_,13 @@
      private int sourceNeighborCount(final LevelReader level, final BlockPos pos) {
          int count = 0;
  
@@ -72,8 +72,8 @@
              if (this.isSourceBlockOfThisType(testFluidState)) {
                  count++;
              }
-@@ -425,7 +_,7 @@
-         Map<Direction, FluidState> result = Maps.newEnumMap(Direction.class);
+@@ -421,7 +_,7 @@
+         Map<Direction, FluidState> result = new EnumMap<>(Direction.class);
          FlowingFluid.SpreadContext context = null;
  
 -        for (Direction direction : Direction.Plane.HORIZONTAL) {
@@ -81,12 +81,12 @@
              BlockPos testPos = pos.relative(direction);
              BlockState testState = level.getBlockStateIfLoaded(testPos); // Paper - Prevent chunk loading from fluid flowing
              if (testState == null) continue; // Paper - Prevent chunk loading from fluid flowing
-@@ -520,7 +_,7 @@
+@@ -516,7 +_,7 @@
      }
  
      private static boolean hasSameAbove(final FluidState fluidState, final BlockGetter level, final BlockPos pos) {
--        return fluidState.getType().isSame(level.getFluidState(pos.above()).getType());
-+        return fluidState.getType().isSame(level.pluto$getFluidState(pos.getX(), pos.getY() + 1, pos.getZ()).getType()); // Pluto - Memory allocation optimisations
+-        return fluidState.is(level.getFluidState(pos.above()).getType());
++        return fluidState.is(level.pluto$getFluidState(pos.getX(), pos.getY() + 1, pos.getZ()).getType()); // Pluto - Memory allocation optimisations
      }
  
      @Override

@@ -19,6 +19,6 @@
                  PathType pathType = WalkNodeEvaluator.getPathTypeStatic(context, targetPos.mutable());
 -                PathType pathTypeBelow = WalkNodeEvaluator.getPathTypeStatic(context, below.mutable());
 +                PathType pathTypeBelow = WalkNodeEvaluator.getPathTypeStatic(context, targetPos.below().mutable()); // Pluto - Memory allocation optimisations
-                 return pathType == PathType.TRAPDOOR
-                     || bs.isAir() && pathTypeBelow == PathType.TRAPDOOR
+                 return pathType == PathType.DROP_DOWN
+                     || bs.isAir() && pathTypeBelow == PathType.DROP_DOWN
                      || LongJumpToRandomPos.defaultAcceptableLandingSpot(body, targetPos);

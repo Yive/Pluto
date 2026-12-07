@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/block/BaseFireBlock.java
 +++ b/net/minecraft/world/level/block/BaseFireBlock.java
-@@ -40,8 +_,7 @@
+@@ -38,8 +_,7 @@
      }
  
      public static BlockState getState(final BlockGetter level, final BlockPos pos) {
@@ -10,7 +10,7 @@
          return SoulFireBlock.canSurviveOnBlock(belowState) ? Blocks.SOUL_FIRE.defaultBlockState() : ((FireBlock)Blocks.FIRE).getStateForPlacement(level, pos);
      }
  
-@@ -169,7 +_,7 @@
+@@ -167,7 +_,7 @@
      @Override
      protected void onPlace(final BlockState state, final Level level, final BlockPos pos, final BlockState oldState, final boolean movedByPiston, net.minecraft.world.item.context.UseOnContext context) { // CraftBukkit - context
          if (!oldState.is(state.getBlock())) {
@@ -19,7 +19,7 @@
                  Optional<PortalShape> optionalShape = PortalShape.findEmptyPortalShape(level, pos, Direction.Axis.X);
                  if (optionalShape.isPresent()) {
                      optionalShape.get().createPortalBlocks(level, (context == null) ? null : context.getPlayer()); // CraftBukkit - player
-@@ -210,10 +_,14 @@
+@@ -195,10 +_,14 @@
              return false;
          }
  

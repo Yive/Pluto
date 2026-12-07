@@ -9,10 +9,10 @@
 +        final int y = pos.getY();
 +        final int z = pos.getZ();
          for (Direction dir : axis.getDirections()) {
--            BlockState neigbour = level.getBlockState(pos.relative(dir));
-+            BlockState neigbour = level.pluto$getBlockState(x + dir.getStepX(), y + dir.getStepY(), z + dir.getStepZ());
+-            BlockState neighbour = level.getBlockState(pos.relative(dir));
++            BlockState neighbour = level.pluto$getBlockState(x + dir.getStepX(), y + dir.getStepY(), z + dir.getStepZ());
 +            // Pluto end - Memory allocation optimisations
-             if (!neigbour.is(BlockTags.PALE_OAK_LOGS) || neigbour.getValue(AXIS) != axis) {
+             if (!neighbour.is(BlockTags.PALE_OAK_LOGS) || neighbour.getValueOrElse(AXIS, axis) != axis) {
                  return false;
              }
 @@ -120,9 +_,13 @@

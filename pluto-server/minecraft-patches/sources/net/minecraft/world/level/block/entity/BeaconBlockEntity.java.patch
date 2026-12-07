@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/block/entity/BeaconBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/BeaconBlockEntity.java
-@@ -167,13 +_,21 @@
+@@ -166,13 +_,21 @@
          int x = pos.getX();
          int y = pos.getY();
          int z = pos.getZ();
@@ -14,7 +14,7 @@
 +            x1 = x;
 +            y1 = y;
 +            z1 = z;
-             entity.checkingBeamSections = Lists.newArrayList();
+             entity.checkingBeamSections = new ArrayList<>();
 -            entity.lastCheckY = checkPos.getY() - 1;
 +            entity.lastCheckY = pos.getY() - 1;
          } else {
@@ -26,7 +26,7 @@
          }
  
          BeaconBeamOwner.Section lastBeamSection = entity.checkingBeamSections.isEmpty()
-@@ -181,8 +_,11 @@
+@@ -180,8 +_,11 @@
              : entity.checkingBeamSections.get(entity.checkingBeamSections.size() - 1);
          int lastSetBlock = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
  
@@ -38,9 +38,9 @@
 +            BlockState state = chunk.getBlockStateFinal(x1, y1, z1);
 +            // Pluto end - Memory allocation optimisations
              if (state.getBlock() instanceof BeaconBeamBlock beaconBeamBlock) {
-                 int color = beaconBeamBlock.getColor().getTextureDiffuseColor();
+                 int color = beaconBeamBlock.getColor();
                  if (entity.checkingBeamSections.size() <= 1) {
-@@ -206,7 +_,7 @@
+@@ -205,7 +_,7 @@
                  lastBeamSection.increaseHeight();
              }
  
@@ -49,7 +49,7 @@
              entity.lastCheckY++;
          }
  
-@@ -263,7 +_,7 @@
+@@ -262,7 +_,7 @@
  
              for (int lx = x - step; lx <= x + step && isOk; lx++) {
                  for (int lz = z - step; lz <= z + step; lz++) {

@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/ai/Brain.java
 +++ b/net/minecraft/world/entity/ai/Brain.java
-@@ -383,6 +_,7 @@
+@@ -386,6 +_,7 @@
      }
  
      public void tick(final ServerLevel level, final E body) {

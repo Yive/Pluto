@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -393,6 +_,9 @@
+@@ -388,6 +_,9 @@
      public long activatedTick = Integer.MIN_VALUE;
      public boolean isTemporarilyActive;
      public long activatedImmunityTick = Integer.MIN_VALUE;
@@ -10,7 +10,7 @@
  
      public void inactiveTick() {
      }
-@@ -870,6 +_,14 @@
+@@ -865,6 +_,14 @@
              return;
          }
          // Paper end - entity despawn time limit
@@ -25,7 +25,7 @@
          this.baseTick();
      }
  
-@@ -911,7 +_,7 @@
+@@ -906,7 +_,7 @@
          }
  
          if (this instanceof ServerPlayer) this.handlePortal(); // CraftBukkit - Moved up to postTick
@@ -34,7 +34,7 @@
              this.spawnSprintParticle();
          }
  
-@@ -1251,10 +_,13 @@
+@@ -1228,8 +_,10 @@
                  this.minorHorizontalCollision = false;
              }
  
@@ -42,25 +42,21 @@
 -            BlockState effectState = this.level().getBlockState(effectPos);
 +            // Pluto start - Memory allocation optimisations
 +            long effectPosLong = this.pluto$getOnPosLegacy();
-+            BlockPos effectPos = null;
 +            BlockState effectState = this.level().pluto$getBlockState(effectPosLong);
-             if (this.isLocalInstanceAuthoritative()) {
--                this.checkFallDamage(movement.y, this.onGround(), effectState, effectPos);
-+                this.checkFallDamage(movement.y, this.onGround(), effectState, effectPos = BlockPos.of(effectPosLong));
-+                // Pluto end - Memory allocation optimisations
++            // Pluto end - Memory allocation optimisations
+             if (this.canSimulateMovement() && (movedVertically && this.verticalCollision || this.horizontalCollision)) {
+                 this.restituteMovementAfterCollisions(effectState, xCollision, zCollision, movement);
+             }
+@@ -1258,7 +_,7 @@
+             if (!this.level().isClientSide() || this.isLocalInstanceAuthoritative()) {
+                 Entity.MovementEmission emission = this.getMovementEmission();
+                 if (emission.emitsAnything() && !this.isPassenger()) {
+-                    this.applyMovementEmissionAndPlaySound(emission, movement, effectPos, effectState);
++                        this.applyMovementEmissionAndPlaySound(emission, movement, BlockPos.of(effectPosLong), effectState); // Pluto - Memory allocation optimisations
+                 }
              }
  
-             if (this.isRemoved()) {
-@@ -1288,7 +_,7 @@
-                 if (!this.level().isClientSide() || this.isLocalInstanceAuthoritative()) {
-                     Entity.MovementEmission emission = this.getMovementEmission();
-                     if (emission.emitsAnything() && !this.isPassenger()) {
--                        this.applyMovementEmissionAndPlaySound(emission, movement, effectPos, effectState);
-+                        this.applyMovementEmissionAndPlaySound(emission, movement, effectPos == null ? BlockPos.of(effectPosLong) : effectPos, effectState); // Pluto - Memory allocation optimisations
-                     }
-                 }
- 
-@@ -1385,12 +_,16 @@
+@@ -1354,12 +_,16 @@
          float moveDistScale = 0.6F;
          float movedDistance = (float)(clippedMovement.length() * 0.6F);
          float horizontalMovedDistance = (float)(clippedMovement.horizontalDistance() * 0.6F);
@@ -79,15 +75,15 @@
              boolean onlyEffectStateEmittions = supportingPos.equals(effectPos);
              boolean producedSideEffects = this.vibrationAndSoundEffectsFromBlock(
                  effectPos, effectState, emission.emitsSounds(), onlyEffectStateEmittions, clippedMovement
-@@ -1473,6 +_,7 @@
+@@ -1442,6 +_,7 @@
              boolean wasOnFire = this.isOnFire();
              boolean wasFreezing = this.isFreezing();
              int previousRemainingFireTicks = this.getRemainingFireTicks();
 +            if (this.level().plutoConfig().entityInsideBlockCheck > 0 && (this.level().plutoConfig().entityInsideBlockCheck == 1 || this.tickCount % this.level().plutoConfig().entityInsideBlockCheck == 0)) // Pluto - Configuration for entity inside block check frequency
              this.checkInsideBlocks(movements, this.insideEffectCollector);
              this.insideEffectCollector.applyAndClear(this);
-             if (this.isInRain()) {
-@@ -1552,7 +_,7 @@
+             if (this.isLocalInstanceAuthoritative() && accumulateFallDistace) {
+@@ -1534,7 +_,7 @@
      protected void processFlappingMovement() {
          if (this.isFlapping()) {
              this.onFlap();
@@ -96,7 +92,7 @@
                  this.gameEvent(GameEvent.FLAP);
              }
          }
-@@ -1572,13 +_,13 @@
+@@ -1554,13 +_,13 @@
      }
  
      protected BlockPos getOnPos(final float offset) {
@@ -112,7 +108,7 @@
              return (!(offset <= 0.5) || !belowState.is(BlockTags.FENCES))
                      && !belowState.is(BlockTags.WALLS)
                      && !(belowState.getBlock() instanceof FenceGateBlock)
-@@ -1592,9 +_,45 @@
+@@ -1574,9 +_,45 @@
          }
      }
  
@@ -159,7 +155,7 @@
          return jumpFactorHere == 1.0 ? jumpFactorBelow : jumpFactorHere;
      }
  
-@@ -1603,7 +_,7 @@
+@@ -1585,7 +_,7 @@
          float speedFactorHere = state.getBlock().getSpeedFactor();
          if (!state.is(Blocks.WATER) && !state.is(Blocks.BUBBLE_COLUMN)) {
              return speedFactorHere == 1.0
@@ -168,7 +164,7 @@
                  : speedFactorHere;
          } else {
              return speedFactorHere;
-@@ -2004,9 +_,10 @@
+@@ -1992,9 +_,10 @@
      }
  
      protected BlockPos getPrimaryStepSoundBlockPos(final BlockPos affectingPos) {
@@ -182,8 +178,8 @@
      }
  
      protected void playCombinationStepSounds(final BlockState primaryStepSound, final BlockState secondaryStepSound) {
-@@ -2165,9 +_,24 @@
-         return this.wasTouchingWater;
+@@ -2168,9 +_,24 @@
+         return this.fluidInteraction.isInFluid(FluidIds.WATER);
      }
  
 +    private int lastRainCheck = -1; private boolean lastRainCheckResult = false; // Pluto - Optimise rain check
@@ -208,7 +204,7 @@
      }
  
      public boolean isInWaterOrRain() {
-@@ -2275,11 +_,11 @@
+@@ -2288,11 +_,11 @@
  
      @Deprecated
      protected BlockState getBlockStateOnLegacy() {
@@ -222,7 +218,7 @@
      }
  
      public boolean canSpawnSprintParticle() {
-@@ -2287,19 +_,25 @@
+@@ -2300,19 +_,25 @@
      }
  
      protected void spawnSprintParticle() {
@@ -238,23 +234,23 @@
              double x = this.getX() + (this.random.nextDouble() - 0.5) * this.dimensions.width();
              double z = this.getZ() + (this.random.nextDouble() - 0.5) * this.dimensions.width();
 -            if (entityPosition.getX() != pos.getX()) {
--                x = Mth.clamp(x, pos.getX(), pos.getX() + 1.0);
+-                x = Math.clamp(x, pos.getX(), pos.getX() + 1.0);
 +            // Pluto start - Memory allocation optimisations
 +            final int x1 = BlockPos.getX(posLong);
 +            if (entityPosition.getX() != x1) {
-+                x = Mth.clamp(x, x1, x1 + 1.0);
++                x = Math.clamp(x, x1, x1 + 1.0);
              }
  
 -            if (entityPosition.getZ() != pos.getZ()) {
--                z = Mth.clamp(z, pos.getZ(), pos.getZ() + 1.0);
+-                z = Math.clamp(z, pos.getZ(), pos.getZ() + 1.0);
 +            final int z1 = BlockPos.getZ(posLong);
 +            if (entityPosition.getZ() != z1) {
-+                z = Mth.clamp(z, z1, z1 + 1.0);
++                z = Math.clamp(z, z1, z1 + 1.0);
 +                // Pluto end - Memory allocation optimisations
              }
  
              this.level()
-@@ -5620,6 +_,36 @@
+@@ -5649,6 +_,36 @@
              return this.save;
          }
      }

@@ -17,9 +17,9 @@
 +    activeFork = pluto
 +    // Pluto end - Branding
 +
-     updatingMinecraft {
-         //oldPaperCommit = "e5fe71723e2ffde7cc9fafc085ac3bb73e63175e"
-     }
+     //updatingMinecraft {
+     //    oldPaperCommit = "26e0e6344fe7625e70cdf32b89e7aea11d6fb3b2"
+     //}
 @@ -32,6 +_,8 @@
      directoriesToSkipFile = layout.projectDirectory.file(".checkstyle/ignored_directories.txt")
  }

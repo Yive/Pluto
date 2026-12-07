@@ -4,9 +4,9 @@
              return state.setValue(PICKLES, Math.min(4, state.getValue(PICKLES) + 1));
          }
  
--        FluidState replacedFluidState = context.getLevel().getFluidState(context.getClickedPos());
+-        FluidState replacedFluidState = context.getClickedFluidState();
 +        FluidState replacedFluidState = state.getFluidState(); // Pluto - Decrease chunk/block lookups
-         boolean isWaterSource = replacedFluidState.is(Fluids.WATER);
+         boolean isWaterSource = replacedFluidState.isSourceOfType(Fluids.WATER);
          return super.getStateForPlacement(context).setValue(WATERLOGGED, isWaterSource);
      }
 @@ -114,7 +_,7 @@

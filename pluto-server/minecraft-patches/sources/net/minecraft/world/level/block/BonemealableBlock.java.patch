@@ -1,8 +1,8 @@
 --- a/net/minecraft/world/level/block/BonemealableBlock.java
 +++ b/net/minecraft/world/level/block/BonemealableBlock.java
-@@ -28,9 +_,17 @@
+@@ -27,9 +_,17 @@
      private static Optional<BlockPos> getSpreadableNeighbourPos(
-         final List<Direction> directions, final LevelReader level, final BlockPos pos, final BlockState blockToPlace
+         final Iterable<Direction> directions, final LevelReader level, final BlockPos pos, final BlockState blockToPlace
      ) {
 +        // Pluto start - Memory allocation optimisations
 +        final int x = pos.getX();

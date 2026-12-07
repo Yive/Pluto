@@ -1,6 +1,6 @@
 --- a/src/main/java/org/bukkit/craftbukkit/util/DummyLevelAccessor.java
 +++ b/src/main/java/org/bukkit/craftbukkit/util/DummyLevelAccessor.java
-@@ -203,6 +_,38 @@
+@@ -198,6 +_,38 @@
          throw new UnsupportedOperationException("Not supported yet.");
      }
  

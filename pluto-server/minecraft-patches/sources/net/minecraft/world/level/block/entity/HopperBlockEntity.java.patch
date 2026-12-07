@@ -98,10 +98,10 @@
      }
  
      private static @Nullable Container getBlockContainer(final Level level, final BlockPos pos, final BlockState state) {
--        if (!level.spigotConfig.hopperCanLoadChunks && !level.hasChunkAt(pos)) return null; // Spigot
+-        if (!level.paperConfig().hopper.canLoadChunks && !level.hasChunkAt(pos)) return null; // Spigot
 +        // Pluto start - Small hopper optimisations
 +        net.minecraft.world.level.chunk.LevelChunk chunk = null;
-+        if (!level.spigotConfig.hopperCanLoadChunks) {
++        if (!level.paperConfig().hopper.canLoadChunks) {
 +            chunk = level.getChunkIfLoaded(pos);
 +            if (chunk == null) return null;
 +        }

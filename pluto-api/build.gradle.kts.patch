@@ -6,8 +6,8 @@
  dependencies {
 +    api("io.sentry:sentry:5.4.0") // Pufferfish
      // api dependencies are listed transitively to API consumers
-     api("com.google.guava:guava:33.6.0-jre")
-     api("com.google.code.gson:gson:2.14.0")
+     api("com.google.guava:guava:33.8.0-jre")
+     api("com.google.code.gson:gson:2.15.0")
 @@ -103,10 +_,10 @@
      testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.0.3")
  
