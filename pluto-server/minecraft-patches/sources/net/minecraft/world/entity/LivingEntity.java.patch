@@ -81,7 +81,7 @@
 +                    return new Vec3(bedPosition.getX() + 0.5, bedPosition.getY() + 1.1, bedPosition.getZ() + 0.5); // Pluto - Memory allocation optimisations
                  });
                  Vec3 lookDirection = Vec3.atBottomCenterOf(bedPosition).subtract(standUp).normalize();
-                 float yaw = (float)Mth.wrapDegrees(Mth.atan2(lookDirection.z, lookDirection.x) * 180.0F / (float)Math.PI - 90.0);
+                 float yaw = (float)Mth.wrapDegrees(Mth.atan2(lookDirection.z, lookDirection.x) * (180.0F / (float)Math.PI) - 90.0);
 @@ -4775,6 +_,19 @@
      public boolean isInWall() {
          return !this.isSleeping() && super.isInWall();
