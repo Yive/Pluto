@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/block/RailState.java
 +++ b/net/minecraft/world/level/block/RailState.java
-@@ -104,15 +_,18 @@
+@@ -98,15 +_,18 @@
              return new RailState(this.level, testPos, testState);
          }
  
@@ -25,7 +25,7 @@
      }
  
      private boolean connectsTo(final RailState rail) {
-@@ -133,7 +_,7 @@
+@@ -127,7 +_,7 @@
      protected int countPotentialConnections() {
          int count = 0;
  
