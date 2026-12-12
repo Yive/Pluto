@@ -11,24 +11,7 @@
      public final int[] mobCounts = new int[MOBCATEGORY_TOTAL_ENUMS];
      // Paper end - Optional per player mob spawns
      public final int[] mobBackoffCounts = new int[MOBCATEGORY_TOTAL_ENUMS]; // Paper - per player mob count backoff
-@@ -883,6 +_,16 @@
-             // Paper end - Rework map holder tracking
-             }
- 
-+            // Pluto start - Only tick inventory slots that are important
-+            // This drops the ticked inventory slots from 41 -> 2.
-+            if (this.level().plutoConfig().playerInventoryOnlyUpdateImportantSlots) { // FIXME: If mojang expects this to handle non-map items.
-+                ItemStack mainHand = this.getInventory().getSelectedItem();
-+                if (!mainHand.isEmpty()) synchronizeSpecialItemUpdates(mainHand);
-+
-+                ItemStack offHand = this.getInventory().equipment.get(EquipmentSlot.OFFHAND);
-+                if (!offHand.isEmpty()) synchronizeSpecialItemUpdates(offHand);
-+            } else
-+            // Pluto end - Only tick inventory slots that are important
-             for (int i = 0; i < this.getInventory().getContainerSize(); i++) {
-                 ItemStack itemStack = this.getInventory().getItem(i);
-                 if (!itemStack.isEmpty()) {
-@@ -1564,7 +_,7 @@
+@@ -1565,7 +_,7 @@
              }
  
              boolean freeBottom = block.isPossibleToRespawnInThis(blockState);
