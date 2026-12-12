@@ -934,13 +934,7 @@ public class PlutoConfig {
 
         public boolean playerInventoryOnlyTickImportantSlots = false;
         public boolean playerInventoryOnlyTickHandSlots = false;
-        public boolean playerInventoryOnlyUpdateImportantSlots = false;
         private void playerInventoryTicking() {
-            if (configVersion == 1) {
-                playerInventoryOnlyUpdateImportantSlots = this.config.getBoolean("entities.player.only-tick-important-inventory-slots", this.worldDefaults.getBoolean("entities.player.only-tick-important-inventory-slots"));
-                remove("entities.player.only-tick-important-inventory-slots");
-            }
-
             playerInventoryOnlyTickImportantSlots = getBoolean("entities.player.inventory-ticking.only-tick-important-slots", playerInventoryOnlyTickImportantSlots);
             setComments("entities.player.inventory-ticking.only-tick-important-slots",
                     List.of(
@@ -956,15 +950,6 @@ public class PlutoConfig {
                             "This will override ticking the hot bar from 'only-tick-important-slots'.",
                             "Will improve performance more due to the ticked slots going from 41 to 2 slots.",
                             "Requires 'only-tick-important-slots' to be set to true."
-                    )
-            );
-
-            playerInventoryOnlyUpdateImportantSlots = getBoolean("entities.player.inventory-ticking.only-update-important-slots", playerInventoryOnlyUpdateImportantSlots);
-            setComments("entities.player.inventory-ticking.only-update-important-slots",
-                    List.of(
-                            "Only the player's hands will be updated versus the whole inventory",
-                            "Will improve performance due to the updated slots going from 41 to 2 slots.",
-                            "Note: Currently this only targets hands due to it only expecting maps."
                     )
             );
         }
