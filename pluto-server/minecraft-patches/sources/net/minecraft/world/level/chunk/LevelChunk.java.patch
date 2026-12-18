@@ -1,6 +1,6 @@
 --- a/net/minecraft/world/level/chunk/LevelChunk.java
 +++ b/net/minecraft/world/level/chunk/LevelChunk.java
-@@ -83,6 +_,8 @@
+@@ -82,6 +_,8 @@
          public String getType() {
              return "<null>";
          }
@@ -9,7 +9,7 @@
      };
      private final Map<BlockPos, LevelChunk.RebindableTickingBlockEntityWrapper> tickersInLevel = new HashMap<>();
      private boolean loaded;
-@@ -98,6 +_,18 @@
+@@ -97,6 +_,18 @@
      public boolean needsDecoration;
      // CraftBukkit end
  
@@ -28,8 +28,8 @@
      // Paper start
      boolean loadedTicketLevel;
      // Paper end
-@@ -164,6 +_,8 @@
-             }
+@@ -161,6 +_,8 @@
+             this.heightmaps.put(type, new Heightmap(this, type));
          }
  
 +        this.lightningTick = new java.util.Random().nextInt(100000) << 1; // Pufferfish - initialize lightning tick
@@ -37,7 +37,7 @@
          this.postLoad = postLoad;
          this.blockTicks = blockTicks;
          this.fluidTicks = fluidTicks;
-@@ -456,6 +_,23 @@
+@@ -451,6 +_,23 @@
          return this.getBlockEntity(pos, LevelChunk.EntityCreationType.CHECK);
      }
  
@@ -61,7 +61,7 @@
      public @Nullable BlockEntity getBlockEntity(final BlockPos pos, final LevelChunk.EntityCreationType creationType) {
          // CraftBukkit start
          BlockEntity blockEntity = this.level.capturedBlockEntities.get(pos);
-@@ -512,6 +_,30 @@
+@@ -507,6 +_,30 @@
              );
      }
  
@@ -92,7 +92,7 @@
      @Override
      public void setBlockEntity(final BlockEntity blockEntity) {
          BlockPos pos = blockEntity.getBlockPos();
-@@ -920,17 +_,19 @@
+@@ -915,17 +_,19 @@
          private final T blockEntity;
          private final BlockEntityTicker<T> ticker;
          private boolean loggedInvalidBlockState;
@@ -113,7 +113,7 @@
                      try {
                          ProfilerFiller profiler = Profiler.get();
                          profiler.push(this::getType);
-@@ -1034,6 +_,8 @@
+@@ -1029,6 +_,8 @@
          public String toString() {
              return this.ticker + " <wrapped>";
          }

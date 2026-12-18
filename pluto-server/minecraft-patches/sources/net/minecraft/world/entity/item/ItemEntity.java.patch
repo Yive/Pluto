@@ -25,7 +25,7 @@
          } else {
              super.tick();
 +            if (foundHopper()) return; // Pluto - Entities search for hoppers
-             if (this.pickupDelay > 0 && this.pickupDelay != 32767) {
+             if (this.pickupDelay > 0 && this.pickupDelay != INFINITE_PICKUP_DELAY) {
                  this.pickupDelay--;
              }
 @@ -184,7 +_,7 @@
