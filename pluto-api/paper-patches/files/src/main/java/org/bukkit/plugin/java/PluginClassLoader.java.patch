@@ -1,6 +1,6 @@
 --- a/src/main/java/org/bukkit/plugin/java/PluginClassLoader.java
 +++ b/src/main/java/org/bukkit/plugin/java/PluginClassLoader.java
-@@ -51,6 +_,7 @@
+@@ -53,6 +_,7 @@
      private io.papermc.paper.plugin.provider.classloader.PluginClassLoaderGroup classLoaderGroup; // Paper
      public io.papermc.paper.plugin.provider.entrypoint.DependencyContext dependencyContext; // Paper
  
@@ -8,7 +8,7 @@
      static {
          ClassLoader.registerAsParallelCapable();
      }
-@@ -215,7 +_,7 @@
+@@ -234,7 +_,7 @@
          }
          Class<?> result = classes.get(name);
  
@@ -17,7 +17,7 @@
              String path = name.replace('.', '/').concat(".class");
              // Add details to zip file errors - help debug classloading
              JarEntry entry;
-@@ -271,6 +_,7 @@
+@@ -290,6 +_,7 @@
              this.setClass(name, result); // Paper
          }
  
@@ -25,7 +25,7 @@
          return result;
      }
  
-@@ -285,6 +_,7 @@
+@@ -304,6 +_,7 @@
              // Paper end
              super.close();
          } finally {
