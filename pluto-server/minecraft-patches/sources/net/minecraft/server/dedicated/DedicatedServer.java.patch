@@ -11,7 +11,7 @@
  
          // this.worldData.setGameType(properties.gameMode.get()); // CraftBukkit - moved to world loading
          LOGGER.info("Default game type: {}", properties.gameMode.get());
-@@ -373,6 +_,7 @@
+@@ -381,6 +_,7 @@
  
          this.saveEverything(false, true, true);
          this.notificationManager().serverStarted();
