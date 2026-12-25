@@ -12,7 +12,7 @@
 +        net.minecraft.world.level.chunk.LevelChunk chunk = level.getChunkIfLoaded(x >> 4, z >> 4);
 +        if (chunk == null) return false;
 +
-+        final int y = Mth.floor(owner.position().z + vec3.z);
++        final int y = Mth.floor(owner.position().y + vec3.y);
 +        return chunk.getBlockState(x, y, z).is(BlockTags.SNAPS_GOAT_HORN) || chunk.getBlockState(x, y + 1, z).is(BlockTags.SNAPS_GOAT_HORN);
 +        // Pluto end - Decrease chunk/block lookups
      }
